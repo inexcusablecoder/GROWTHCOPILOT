@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowthCopilot - Startup Outreach & CRM Automation</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for high-quality icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful analytics charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-rocket-launch text-gradient"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Growth<span class="text-accent">Copilot</span></h2>
+                    <span class="tag-status">v1.1 Active</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="dashboard">
+                        <a href="#dashboard"><i class="fa-solid fa-chart-pie"></i> <span>Command Center</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="scraper">
+                        <a href="#scraper"><i class="fa-solid fa-spider"></i> <span>Lead Scraper</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="crm">
+                        <a href="#crm"><i class="fa-solid fa-users-viewfinder"></i> <span>Growth CRM</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="email">
+                        <a href="#email"><i class="fa-solid fa-paper-plane"></i> <span>Email Hub</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="social">
+                        <a href="#social"><i class="fa-solid fa-hashtag"></i> <span>Social Outreach</span></a>
+                    </li>
+                    <li class="nav-item" data-tab="integrations">
+                        <a href="#integrations"><i class="fa-solid fa-circle-nodes"></i> <span>Integrations</span></a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <span>GH</span>
+                </div>
+                <div class="user-info">
+                    <h4>Growth Head</h4>
+                    <p>Startup Workspace</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search prospects, campaigns, logs...">
+                </div>
+                <div class="header-status">
+                    <div class="status-indicator success" title="SMTP Mail Server Connected">
+                        <span class="dot animate-pulse"></span>
+                        <span class="status-label"><i class="fa-solid fa-envelope"></i> SMTP</span>
+                    </div>
+                    <div class="status-indicator success" title="Notion Sync Active">
+                        <span class="dot animate-pulse"></span>
+                        <span class="status-label"><i class="fa-solid fa-circle-notch"></i> Webhook</span>
+                    </div>
+                    <div class="database-counter">
+                        <i class="fa-solid fa-database text-accent"></i>
+                        <span>Leads: <strong id="header-lead-count">0</strong></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Workspace Panels -->
+            <div class="content-body">
+                
+                <!-- PANEL: Dashboard -->
+                <section id="panel-dashboard" class="workspace-panel active">
+                    <div class="panel-header">
+                        <div class="title-area">
+                            <h1>Command Center</h1>
+                            <p>Overview of your multi-channel growth funnels and active campaign conversions.</p>
+                        </div>
+                        <div class="action-area">
+                            <button id="btn-quick-scrape" class="btn btn-primary"><i class="fa-solid fa-bolt"></i> Fast Scrape Leads</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Leads</h3>
+                                <p class="stat-value" id="stat-total-leads">0</p>
+                                <span class="stat-trend success"><i class="fa-solid fa-arrow-up"></i> +12.5% this week</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-paper-plane"></i></div>
+                            <div class="stat-info">
+                                <h3>Emails Out</h3>
+                                <p class="stat-value" id="stat-emails-sent">0</p>
+                                <span class="stat-trend success"><i class="fa-solid fa-envelope-open"></i> <span id="stat-email-open-rate">52</span>% open rate</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon linkedin-blue"><i class="fa-brands fa-linkedin"></i></div>
+                            <div class="stat-info">
+                                <h3>LinkedIn Connected</h3>
+                                <p class="stat-value" id="stat-linkedin-connected">0</p>
+                                <span class="stat-trend success"><i class="fa-solid fa-handshake"></i> <span id="stat-linkedin-rate">45</span>% response</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon insta-pink"><i class="fa-brands fa-instagram"></i></div>
+                            <div class="stat-info">
+                                <h3>Instagram DMed</h3>
+                                <p class="stat-value" id="stat-insta-dmed">0</p>
+                                <span class="stat-trend success"><i class="fa-solid fa-reply"></i> <span id="stat-insta-rate">32</span>% reply</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Graphs & Activity Row -->
+                    <div class="dashboard-row">
+                        <!-- Chart Container -->
+                        <div class="dashboard-card chart-card flex-2">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-line text-accent"></i> Funnel Conversion Analytics</h3>
+                                <div class="card-header-actions">
+                                    <span class="badge badge-accent">Live Sync</span>
+                                </div>
+                            </div>
+                            <div class="card-body chart-wrapper">
+                                <canvas id="conversionChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Growth Milestones / Action items -->
+                        <div class="dashboard-card checklist-card flex-1">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-list-check text-purple"></i> Daily Growth Checklist</h3>
+                            </div>
+                            <div class="card-body scrollable-y">
+                                <ul class="growth-checklist">
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" checked disabled>
+                                            <span class="checkmark"></span>
+                                            <span class="check-text">Configure email templates</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="chk-scrape-leads">
+                                            <span class="checkmark"></span>
+                                            <span class="check-text">Scrape 20 tech founders</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="chk-email-campaign">
+                                            <span class="checkmark"></span>
+                                            <span class="check-text">Launch Cold Email Campaign</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="chk-linkedin-touch">
+                                            <span class="checkmark"></span>
+                                            <span class="check-text">Send 10 LinkedIn connection notes</span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="chk-insta-dm">
+                                            <span class="checkmark"></span>
+                                            <span class="check-text">DM 5 Instagram creative agencies</span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Operations Log -->
+                    <div class="dashboard-card mt-20">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-receipt text-green"></i> Real-time Operations Log</h3>
+                            <button id="btn-clear-logs" class="btn btn-outline btn-xs"><i class="fa-solid fa-trash-can"></i> Clear logs</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="terminal-logs" id="dashboard-logs-console">
+                                <div class="log-line system">[SYSTEM] GrowthCopilot active. Database loaded. Ready to scale.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- PANEL: Scraper -->
+                <section id="panel-scraper" class="workspace-panel">
+                    <div class="panel-header">
+                        <div class="title-area">
+                            <h1>Interactive Lead Scraper</h1>
+                            <p>Extract highly targeted prospects across platforms using simulated growth engines.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-row">
+                        <!-- Scraper Settings Form -->
+                        <div class="dashboard-card flex-1">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-sliders text-accent"></i> Scrape Settings</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="scraper-form">
+                                    <div class="form-group">
+                                        <label for="scrape-source"><i class="fa-solid fa-globe"></i> Platform Source</label>
+                                        <select id="scrape-source" class="form-control">
+                                            <option value="linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn Sales Navigator</option>
+                                            <option value="instagram"><i class="fa-brands fa-instagram"></i> Instagram Hashtags / Profiles</option>
+                                            <option value="google-maps"><i class="fa-solid fa-map-location-dot"></i> Google Maps / Local Businesses</option>
+                                            <option value="web-domain"><i class="fa-solid fa-envelope-open-text"></i> Web Domains / Tech Stack</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="scrape-niche"><i class="fa-solid fa-bullseye"></i> Search Niche / Keywords</label>
+                                        <input type="text" id="scrape-niche" class="form-control" placeholder="e.g., SaaS Founder, AI Developer, Gym Owner" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="scrape-location"><i class="fa-solid fa-location-dot"></i> Target Location</label>
+                                        <input type="text" id="scrape-location" class="form-control" placeholder="e.g., California, USA, London, Remote" value="United States">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="scrape-limit"><i class="fa-solid fa-list-numeric"></i> Extract Limit (Max 50 per batch)</label>
+                                        <select id="scrape-limit" class="form-control">
+                                            <option value="5">5 Prospects (Fast)</option>
+                                            <option value="10" selected>10 Prospects (Standard)</option>
+                                            <option value="25">25 Prospects (Comprehensive)</option>
+                                            <option value="50">50 Prospects (Heavy Scrape)</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" id="btn-start-scrape" class="btn btn-primary btn-block"><i class="fa-solid fa-play"></i> Launch Extractor</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Scraper Realtime Terminal Console -->
+                        <div class="dashboard-card flex-2 flex-column">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-terminal text-green"></i> Scraper Terminal Console</h3>
+                                <div id="scraper-status-pill" class="badge">Idle</div>
+                            </div>
+                            <div class="card-body flex-1 flex-column">
+                                <div class="terminal-logs scraper-terminal" id="scraper-console">
+                                    <div class="log-line system">[INITIAL] Scraper system idle. Enter criteria on the left and run.</div>
+                                </div>
+                                <div class="progress-bar-container mt-15 hidden" id="scraper-progress-container">
+                                    <div class="progress-bar-fill" id="scraper-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scraped Leads Review Panel -->
+                    <div class="dashboard-card mt-20 hidden" id="scraped-results-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-square-poll-horizontal text-accent"></i> Scraped Prospects Preview (<span id="scraped-leads-count">0</span> leads found)</h3>
+                            <button id="btn-sync-all-crm" class="btn btn-success"><i class="fa-solid fa-rotate"></i> Sync All to CRM</button>
+                        </div>
+                        <div class="card-body scrollable-x">
+                            <table class="data-table" id="scraped-leads-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Role</th>
+                                        <th>Company</th>
+                                        <th>Email</th>
+                                        <th>Socials</th>
+                                        <th>ICP Rating</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scraped-leads-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- PANEL: CRM -->
+                <section id="panel-crm" class="workspace-panel">
+                    <div class="panel-header">
+                        <div class="title-area">
+                            <h1>Growth CRM Database</h1>
+                            <p>Manage and track outreach stages of all generated and synced prospects.</p>
+                        </div>
+                        <div class="action-area flex-row gap-10">
+                            <button id="btn-manual-add" class="btn btn-outline"><i class="fa-solid fa-user-plus"></i> Add Lead</button>
+                            <button id="btn-export-csv" class="btn btn-outline"><i class="fa-solid fa-file-export"></i> Export CSV</button>
+                            <button id="btn-import-csv" class="btn btn-outline"><i class="fa-solid fa-file-import"></i> Import CSV</button>
+                            <input type="file" id="csv-file-input" class="hidden" accept=".csv">
+                            <button id="btn-clear-crm" class="btn btn-danger-soft"><i class="fa-solid fa-triangle-exclamation"></i> Clear All</button>
+                        </div>
+                    </div>
+                    
+                    <!-- CRM Control Bar -->
+                    <div class="crm-control-bar">
+                        <!-- CRM Status Tabs -->
+                        <div class="crm-tabs">
+                            <button class="crm-tab active" data-filter="all">All <span class="badge badge-subtle" id="crm-badge-all">0</span></button>
+                            <button class="crm-tab" data-filter="Scraped">Scraped <span class="badge badge-subtle" id="crm-badge-scraped">0</span></button>
+                            <button class="crm-tab" data-filter="Emailed">Emailed <span class="badge badge-subtle" id="crm-badge-emailed">0</span></button>
+                            <button class="crm-tab" data-filter="LinkedIn Connected">LinkedIn <span class="badge badge-subtle" id="crm-badge-linkedin">0</span></button>
+                            <button class="crm-tab" data-filter="Instagram DMed">Instagram <span class="badge badge-subtle" id="crm-badge-instagram">0</span></button>
+                            <button class="crm-tab" data-filter="Replied">Replied <span class="badge badge-subtle" id="crm-badge-replied">0</span></button>
+                            <button class="crm-tab" data-filter="Converted">Converted <span class="badge badge-subtle text-green" id="crm-badge-converted">0</span></button>
+                        </div>
+                        
+                        <!-- CRM Search -->
+                        <div class="crm-search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="crm-search" placeholder="Search by name, company, role, email...">
+                        </div>
+                    </div>
+
+                    <!-- CRM Table Card -->
+                    <div class="dashboard-card">
+                        <div class="card-body no-padding scrollable-x">
+                            <table class="data-table" id="crm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Company & Role</th>
+                                        <th>Verified Email</th>
+                                        <th>Social Channels</th>
+                                        <th>Outreach Status</th>
+                                        <th>ICP Tier</th>
+                                        <th>Notes</th>
+                                        <th class="text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="crm-tbody">
+                                    <!-- Filled dynamically from LocalStorage via JS -->
+                                    <tr class="empty-row">
+                                        <td colspan="8" class="text-center py-40 text-muted">
+                                            <i class="fa-solid fa-users-slash text-gradient" style="font-size: 3rem; display: block; margin-bottom: 15px;"></i>
+                                            No prospects inside CRM database yet. <br>
+                                            <span style="font-size: 0.9rem;">Go to the <strong>Lead Scraper</strong> tab or click <strong>Add Lead</strong> to populate your CRM pipeline!</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- PANEL: Email -->
+                <section id="panel-email" class="workspace-panel">
+                    <div class="panel-header">
+                        <div class="title-area">
+                            <h1>Cold Email Campaigner</h1>
+                            <p>Design personalized sequencers, map merge tags, and trigger background outreach queues.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-row">
+                        <!-- Campaign Settings -->
+                        <div class="dashboard-card flex-1">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-bullhorn text-accent"></i> Campaign Setup</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="email-campaign-name">Campaign Name</label>
+                                    <input type="text" id="email-campaign-name" class="form-control" value="SaaS Growth Outreach Batch Q2">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email-target-list">Target CRM Segment</label>
+                                    <select id="email-target-list" class="form-control">
+                                        <option value="scraped">All Synced Prospects (Scraped status)</option>
+                                        <option value="all">Every Single Record in CRM</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email-delay">Outbound Sender Interval</label>
+                                    <select id="email-delay" class="form-control">
+                                        <option value="1">1 second (Simulated Turbo)</option>
+                                        <option value="3" selected>3 seconds (Standard Guard)</option>
+                                        <option value="5">5 seconds (High Safety)</option>
+                                    </select>
+                                </div>
+                                <button id="btn-launch-email-campaign" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane animate-bounce"></i> Launch Email Campaign</button>
+                            </div>
+                        </div>
+
+                        <!-- Template Creator -->
+                        <div class="dashboard-card flex-2">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-file-signature text-purple"></i> Email Template Editor</h3>
+                                <div class="merge-tags">
+                                    <button class="btn btn-xs btn-outline btn-tag" data-tag="{first_name}">{first_name}</button>
+                                    <button class="btn btn-xs btn-outline btn-tag" data-tag="{company}">{company}</button>
+                                    <button class="btn btn-xs btn-outline btn-tag" data-tag="{role}">{role}</button>
+                                    <button class="btn btn-xs btn-outline btn-tag" data-tag="{pain_point}">{pain_point}</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="email-subject">Subject Line</label>
+                                    <input type="text" id="email-subject" class="form-control" value="Quick question about growth at {company}?" placeholder="Email Subject Line" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email-body">Email Body (Markdown supported)</label>
+                                    <textarea id="email-body" class="form-control" rows="8" placeholder="Compose your cold email templates here. Add dynamic merge tags..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Sending Queue Terminal -->
+                    <div class="dashboard-card mt-20 hidden" id="email-sending-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-satellite-dish text-green"></i> Live Dispatcher Console (<span id="email-campaign-status">Idle</span>)</h3>
+                            <button id="btn-stop-email-campaign" class="btn btn-danger btn-xs hidden"><i class="fa-solid fa-circle-stop"></i> Pause Dispatcher</button>
+                        </div>
+                        <div class="card-body flex-column">
+                            <div class="progress-bar-container" style="height: 10px; border-radius: 5px; overflow: hidden; background: var(--bg-card);">
+                                <div id="email-progress-bar" class="progress-bar-fill" style="width: 0%; height: 100%; transition: width 0.3s ease;"></div>
+                            </div>
+                            <div class="terminal-logs scraper-terminal mt-15" id="email-console">
+                                <div class="log-line system">[INITIAL] Campaign queue standing by. Select segment and run.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- PANEL: Social Outreach -->
+                <section id="panel-social" class="workspace-panel">
+                    <div class="panel-header">
+                        <div class="title-area">
+                            <h1>Social Outreach Station</h1>
+                            <p>Speed up manual LinkedIn & Instagram messages by 10x with custom templates, quick-copy, and instant profile link-outs.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Split Station Screen -->
+                    <div class="dashboard-row">
+                        <!-- Split Left: Contacts Selection list -->
+                        <div class="dashboard-card flex-1">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-list-ul text-accent"></i> 1. Choose Target Lead</h3>
+                            </div>
+                            <div class="card-body no-padding scrollable-y" style="max-height: 480px;">
+                                <div class="lead-social-list" id="lead-social-list">
+                                    <!-- Populated dynamically via JS -->
+                                    <div class="empty-social text-center py-40 text-muted">
+                                        <i class="fa-solid fa-handshake-slash text-gradient" style="font-size: 2.5rem; display: block; margin-bottom: 10px;"></i>
+                                        CRM has no prospects. <br>
+                                        <small>Please scrape prospects first.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Split Right: Message Builder Workstation -->
+                        <div class="dashboard-card flex-2" id="outreach-workstation-panel">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-laptop-code text-purple"></i> 2. Personalization Workspace</h3>
+                                <div class="social-switcher-tabs">
+                                    <button class="social-tab active" id="social-tab-linkedin" data-social="linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</button>
+                                    <button class="social-tab" id="social-tab-instagram" data-social="instagram"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="social-prospect-banner hidden" id="social-selected-lead-banner">
+                                    <div class="selected-lead-avatar" id="social-lead-avatar">JS</div>
+                                    <div class="selected-lead-details">
+                                        <h4 id="social-lead-name">Select a prospect from the left</h4>
+                                        <p id="social-lead-role-company">Select to generate optimized outreach scripts.</p>
+                                    </div>
+                                    <div class="selected-lead-icp">
+                                        <span class="badge badge-accent" id="social-lead-icp">Tier A</span>
+                                    </div>
+                                </div>
+
+                                <div class="outreach-script-box mt-15">
+                                    <div class="form-group">
+                                        <label class="flex-between">
+                                            <span> Outreach Script (Generated from notes & dynamic templates)</span>
+                                            <span class="badge badge-subtle" id="social-outreach-character-count">0 chars</span>
+                                        </label>
+                                        <textarea id="social-outreach-script" class="form-control" rows="8" placeholder="Select a prospect on the left to automatically construct direct scripts here..."></textarea>
+                                    </div>
+                                    
+                                    <div class="outreach-actions-row">
+                                        <!-- Copy script -->
+                                        <button id="btn-copy-outreach" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy outreach text</button>
+                                        <!-- Open deep link -->
+                                        <a href="#" id="btn-open-profile" target="_blank" class="btn btn-outline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open target profile</a>
+                                        <!-- Complete & mark status -->
+                                        <button id="btn-mark-outreach-completed" class="btn btn-success"><i class="fa-solid fa-circle-check"></i> Mark outreach done</button>
+                                    </div>
+                                </div>
+
+                                <div class="social-templates-config mt-20">
+                                    <h4 class="section-title"><i class="fa-solid fa-gears text-accent"></i> Custom Message Templates</h4>
+                                    <div class="form-group mt-10">
+                                        <label for="social-template-input-linkedin">Default LinkedIn Connection Request / Pitch Template</label>
+                                        <textarea id="social-template-input-linkedin" class="form-control" rows="3">Hey {first_name}, noticed you're leading growth at {company}. Impressed by your focus. Let's connect! I'd love to share an interesting tactic that boosted SaaS signups by 30% recently. Let's connect?</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="social-template-input-instagram">Default Instagram DM Hook Pitch Template</label>
+                                        <textarea id="social-template-input-instagram" class="form-control" rows="3">Hey {first_name}! Love your profile content at {company}. Your post on scalability is spot on. We created a quick framework to automate custom scraping. Dm'ing to see if you'd be open to seeing a free custom build for you guys?</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- PANEL: Integrations -->
+                <section id="panel-integrations" class="workspace-panel">
+                    <div class="panel-header">
+                        <div class="title-area">
+                            <h1>Integrations & Webhook Sync</h1>
+                            <p>Configure automated data synchronization to instantly stream scraped prospects and interactions directly into your native tools.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="integrations-grid">
+                        
+                        <!-- Integration: HubSpot -->
+                        <div class="dashboard-card integration-card">
+                            <div class="integration-header">
+                                <div class="integration-meta">
+                                    <div class="integration-logo hubspot"><i class="fa-brands fa-hubspot"></i></div>
+                                    <div>
+                                        <h3>HubSpot CRM</h3>
+                                        <p>Automatic Contact Creation</p>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="sync-hubspot">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="integration-body">
+                                <p class="integration-description">Instantly stream newly scraped prospects directly into HubSpot under the "Sales Contacts" funnel list.</p>
+                                <div class="form-group">
+                                    <label>HubSpot API Bearer Token</label>
+                                    <input type="password" class="form-control" value="••••••••••••••••••••••••••••" placeholder="pat-na1-xxxx-xxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integration: Notion -->
+                        <div class="dashboard-card integration-card">
+                            <div class="integration-header">
+                                <div class="integration-meta">
+                                    <div class="integration-logo notion"><i class="fa-solid fa-cube"></i></div>
+                                    <div>
+                                        <h3>Notion Databases</h3>
+                                        <p>Dynamic Lead Spreadsheet Sync</p>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="sync-notion">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="integration-body">
+                                <p class="integration-description">Automatically sync leads, templates, and campaign logs inside your Notion workspace pages.</p>
+                                <div class="form-group">
+                                    <label>Notion Database URL / Integration ID</label>
+                                    <input type="text" class="form-control" value="https://notion.so/my-startup/growth-crm-8x29d8a1" placeholder="Database Page Link">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integration: Google Sheets -->
+                        <div class="dashboard-card integration-card">
+                            <div class="integration-header">
+                                <div class="integration-meta">
+                                    <div class="integration-logo google-sheets"><i class="fa-solid fa-table"></i></div>
+                                    <div>
+                                        <h3>Google Sheets</h3>
+                                        <p>Append rows in Real-time</p>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="sync-sheets">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="integration-body">
+                                <p class="integration-description">Every time a lead is scraped or a message is sent, log it directly into a shared Google Sheet spreadsheet.</p>
+                                <div class="form-group">
+                                    <label>Google Drive OAuth JSON Key</label>
+                                    <input type="file" class="form-control" placeholder="Select credential json file">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integration: Webhooks -->
+                        <div class="dashboard-card integration-card">
+                            <div class="integration-header">
+                                <div class="integration-meta">
+                                    <div class="integration-logo webhook"><i class="fa-solid fa-network-wired"></i></div>
+                                    <div>
+                                        <h3>Zapier / Custom Webhooks</h3>
+                                        <p>JSON Event Webhooks</p>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="sync-webhook" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="integration-body">
+                                <p class="integration-description">Send a POST request payload containing prospect data instantly whenever contact status changes.</p>
+                                <div class="form-group">
+                                    <label>Webhook URL (POST)</label>
+                                    <input type="text" id="webhook-url-input" class="form-control" value="https://hooks.zapier.com/hooks/catch/12345/abcde/" placeholder="https://my-endpoint.com/webhook">
+                                </div>
+                                <div class="flex-row gap-10 mt-10">
+                                    <button id="btn-test-webhook" class="btn btn-outline btn-block"><i class="fa-solid fa-circle-question"></i> Test Webhook Ping</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- DIALOG MODAL: Manual Add Lead -->
+    <div id="modal-add-lead" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-plus text-accent"></i> Add Prospect Manually</h3>
+                <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-lead-form">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="lead-name">Full Name</label>
+                            <input type="text" id="lead-name" class="form-control" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="lead-email">Email Address</label>
+                            <input type="email" id="lead-email" class="form-control" placeholder="e.g. john@company.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="lead-role">Job Title / Role</label>
+                            <input type="text" id="lead-role" class="form-control" placeholder="e.g. Founder & CEO" required>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="lead-company">Company Name</label>
+                            <input type="text" id="lead-company" class="form-control" placeholder="e.g. Stripe" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="lead-linkedin">LinkedIn Profile URL</label>
+                            <input type="text" id="lead-linkedin" class="form-control" placeholder="https://linkedin.com/in/username">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="lead-instagram">Instagram Profile URL</label>
+                            <input type="text" id="lead-instagram" class="form-control" placeholder="https://instagram.com/username">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="lead-icp">ICP Tier Rating</label>
+                            <select id="lead-icp" class="form-control">
+                                <option value="A">Tier A - Highly Relevant ICP</option>
+                                <option value="B" selected>Tier B - Good Match</option>
+                                <option value="C">Tier C - General Interest</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="lead-status">Starting Outreach Status</label>
+                            <select id="lead-status" class="form-control">
+                                <option value="Scraped" selected>Scraped (Ready for Outreach)</option>
+                                <option value="Emailed">Emailed (Outbound Sent)</option>
+                                <option value="LinkedIn Connected">LinkedIn Connected</option>
+                                <option value="Instagram DMed">Instagram DMed</option>
+                                <option value="Replied">Replied</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-notes">Prospect Personalization Notes</label>
+                        <textarea id="lead-notes" class="form-control" rows="3" placeholder="Add specific context like current pain points, tech stacks, or mutual connections for personalized scripts..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" id="btn-cancel-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Prospect to CRM</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Embedded Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
