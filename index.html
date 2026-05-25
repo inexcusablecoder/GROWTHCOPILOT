@@ -16,13 +16,78 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="dark-mode">
-    <div class="app-container">
+
+    <!-- Authentication Gateway Container -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-rocket text-gradient" style="font-size: 1.8rem; color: white;"></i>
+                </div>
+                <h2>Growth<span class="text-accent">Copilot</span></h2>
+                <p>Startup Outreach & CRM Automation Gateway</p>
+            </div>
+            
+            <!-- VIEW: Log In -->
+            <div id="auth-view-login" class="auth-view">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email"><i class="fa-solid fa-envelope"></i> Workspace Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="admin@startup.com" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-20"><i class="fa-solid fa-right-to-bracket"></i> Sign In to Workspace</button>
+                </form>
+                <div class="auth-footer mt-20">
+                    <p>New to GrowthCopilot? <a href="#" id="link-to-register">Create an Account</a></p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 12px;">
+                        Demo Credentials: <br>
+                        <code>admin@startup.com</code> / <code>admin123</code>
+                    </p>
+                </div>
+            </div>
+
+            <!-- VIEW: Register -->
+            <div id="auth-view-register" class="auth-view hidden">
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="register-name"><i class="fa-solid fa-user"></i> Full Name</label>
+                            <input type="text" id="register-name" class="form-control" placeholder="e.g. Jane Doe" required>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="register-company"><i class="fa-solid fa-building"></i> Company Name</label>
+                            <input type="text" id="register-company" class="form-control" placeholder="e.g. TechFlow" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email"><i class="fa-solid fa-envelope"></i> Work Email Address</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="jane@company.com" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password"><i class="fa-solid fa-lock"></i> Choose Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="At least 6 characters" minlength="6" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block mt-20"><i class="fa-solid fa-user-plus"></i> Register Workspace Account</button>
+                </form>
+                <div class="auth-footer mt-20">
+                    <p>Already have an account? <a href="#" id="link-to-login">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Shell (Hidden on load until authorized) -->
+    <div class="app-container hidden" id="app-container">
         
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="brand-icon">
-                    <i class="fa-solid fa-rocket-launch text-gradient"></i>
+                    <i class="fa-solid fa-rocket text-gradient" style="font-size: 1.3rem; color: white;"></i>
                 </div>
                 <div class="brand-text">
                     <h2>Growth<span class="text-accent">Copilot</span></h2>
@@ -53,14 +118,18 @@
                 </ul>
             </nav>
             
+            <!-- User Info Panel with Log Out -->
             <div class="sidebar-user">
-                <div class="user-avatar">
+                <div class="user-avatar" id="sidebar-avatar">
                     <span>GH</span>
                 </div>
-                <div class="user-info">
-                    <h4>Growth Head</h4>
-                    <p>Startup Workspace</p>
+                <div class="user-info" style="flex: 1; overflow: hidden;">
+                    <h4 id="sidebar-user-name">Growth Head</h4>
+                    <p id="sidebar-user-company">Startup Workspace</p>
                 </div>
+                <button id="btn-logout" class="table-action-btn delete-btn" title="Sign Out of Portal" style="font-size: 1.1rem; color: var(--danger); margin-left: 8px;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
             </div>
         </aside>
 
@@ -96,7 +165,7 @@
                 <section id="panel-dashboard" class="workspace-panel active">
                     <div class="panel-header">
                         <div class="title-area">
-                            <h1>Command Center</h1>
+                            <h1 id="dashboard-welcome-heading">Welcome Back, Growth Head</h1>
                             <p>Overview of your multi-channel growth funnels and active campaign conversions.</p>
                         </div>
                         <div class="action-area">
@@ -236,10 +305,10 @@
                                     <div class="form-group">
                                         <label for="scrape-source"><i class="fa-solid fa-globe"></i> Platform Source</label>
                                         <select id="scrape-source" class="form-control">
-                                            <option value="linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn Sales Navigator</option>
-                                            <option value="instagram"><i class="fa-brands fa-instagram"></i> Instagram Hashtags / Profiles</option>
-                                            <option value="google-maps"><i class="fa-solid fa-map-location-dot"></i> Google Maps / Local Businesses</option>
-                                            <option value="web-domain"><i class="fa-solid fa-envelope-open-text"></i> Web Domains / Tech Stack</option>
+                                            <option value="linkedin">LinkedIn Sales Navigator</option>
+                                            <option value="instagram">Instagram Hashtags / Profiles</option>
+                                            <option value="google-maps">Google Maps / Local Businesses</option>
+                                            <option value="web-domain">Web Domains / Tech Stack</option>
                                         </select>
                                     </div>
                                     <div class="form-group">
@@ -410,7 +479,7 @@
                                         <option value="5">5 seconds (High Safety)</option>
                                     </select>
                                 </div>
-                                <button id="btn-launch-email-campaign" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane animate-bounce"></i> Launch Email Campaign</button>
+                                <button id="btn-launch-email-campaign" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Launch Email Campaign</button>
                             </div>
                         </div>
 
@@ -527,11 +596,11 @@
                                     <h4 class="section-title"><i class="fa-solid fa-gears text-accent"></i> Custom Message Templates</h4>
                                     <div class="form-group mt-10">
                                         <label for="social-template-input-linkedin">Default LinkedIn Connection Request / Pitch Template</label>
-                                        <textarea id="social-template-input-linkedin" class="form-control" rows="3">Hey {first_name}, noticed you're leading growth at {company}. Impressed by your focus. Let's connect! I'd love to share an interesting tactic that boosted SaaS signups by 30% recently. Let's connect?</textarea>
+                                        <textarea id="social-template-input-linkedin" class="form-control" rows="3"></textarea>
                                     </div>
                                     <div class="form-group">
                                         <label for="social-template-input-instagram">Default Instagram DM Hook Pitch Template</label>
-                                        <textarea id="social-template-input-instagram" class="form-control" rows="3">Hey {first_name}! Love your profile content at {company}. Your post on scalability is spot on. We created a quick framework to automate custom scraping. Dm'ing to see if you'd be open to seeing a free custom build for you guys?</textarea>
+                                        <textarea id="social-template-input-instagram" class="form-control" rows="3"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -633,7 +702,7 @@
                                     </div>
                                 </div>
                                 <label class="switch">
-                                    <input type="checkbox" id="sync-webhook" checked>
+                                    <input type="checkbox" id="sync-webhook">
                                     <span class="slider round"></span>
                                 </label>
                             </div>

@@ -134,6 +134,7 @@ let scrapedResults = []; // Temporary holding list for scraped leads before CRM 
 
 // DOMContentLoaded Entry point
 document.addEventListener("DOMContentLoaded", () => {
+    initAuth();
     initApp();
     setupNavigation();
     setupDashboard();
@@ -142,7 +143,145 @@ document.addEventListener("DOMContentLoaded", () => {
     setupEmailCampaigns();
     setupSocialOutreach();
     setupIntegrations();
+    checkSession();
 });
+
+// Client-side authentication logic and state persistence
+const DEFAULT_USERS = [
+    {
+        name: "Admin User",
+        email: "admin@startup.com",
+        password: "admin123",
+        company: "Startup HQ"
+    }
+];
+
+function initAuth() {
+    // Ensure standard users database exists in LocalStorage
+    if (!localStorage.getItem("growth_users")) {
+        localStorage.setItem("growth_users", JSON.stringify(DEFAULT_USERS));
+    }
+
+    // Link View toggles
+    const linkRegister = document.getElementById("link-to-register");
+    const linkLogin = document.getElementById("link-to-login");
+    const viewLogin = document.getElementById("auth-view-login");
+    const viewRegister = document.getElementById("auth-view-register");
+
+    linkRegister.addEventListener("click", (e) => {
+        e.preventDefault();
+        viewLogin.classList.add("hidden");
+        viewRegister.classList.remove("hidden");
+    });
+
+    linkLogin.addEventListener("click", (e) => {
+        e.preventDefault();
+        viewRegister.classList.add("hidden");
+        viewLogin.classList.remove("hidden");
+    });
+
+    // Form Submissions
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const pass = document.getElementById("login-password").value;
+
+        // Fetch users database
+        const users = JSON.parse(localStorage.getItem("growth_users") || "[]");
+        const match = users.find(u => u.email.toLowerCase() === email && u.password === pass);
+
+        if (match) {
+            // Write session
+            localStorage.setItem("growth_active_session", JSON.stringify({
+                name: match.name,
+                email: match.email,
+                company: match.company
+            }));
+
+            showToast(`Welcome back, ${match.name}!`, "success");
+            addLog(`[AUTH] User session authorized: ${match.email} logged in.`, "success");
+            
+            // Clear inputs
+            document.getElementById("login-form").reset();
+
+            // Guard check
+            checkSession();
+        } else {
+            showToast("Invalid email credentials or password!", "danger");
+            addLog(`[AUTH] Unauthorized sign-in attempt from: ${email}`, "error");
+        }
+    });
+
+    document.getElementById("register-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("register-name").value.trim();
+        const company = document.getElementById("register-company").value.trim();
+        const email = document.getElementById("register-email").value.trim().toLowerCase();
+        const pass = document.getElementById("register-password").value;
+
+        const users = JSON.parse(localStorage.getItem("growth_users") || "[]");
+
+        // Dup Check
+        if (users.some(u => u.email.toLowerCase() === email)) {
+            showToast("An account with this email already exists!", "warning");
+            return;
+        }
+
+        // Write
+        users.push({ name, company, email, password: pass });
+        localStorage.setItem("growth_users", JSON.stringify(users));
+
+        showToast("Account created! Please sign in.", "success");
+        addLog(`[AUTH] Registered new account user: ${email}`, "success");
+
+        // Clear and switch
+        document.getElementById("register-form").reset();
+        linkLogin.click();
+    });
+
+    // Logout Click
+    document.getElementById("btn-logout").addEventListener("click", () => {
+        if (confirm("Are you sure you want to sign out of GrowthCopilot?")) {
+            localStorage.removeItem("growth_active_session");
+            showToast("Logged out successfully.", "info");
+            addLog("[AUTH] User signed out of workspace.", "info");
+            checkSession();
+        }
+    });
+}
+
+function checkSession() {
+    const session = localStorage.getItem("growth_active_session");
+    const authContainer = document.getElementById("auth-container");
+    const appContainer = document.getElementById("app-container");
+
+    if (session) {
+        const user = JSON.parse(session);
+        
+        // Dynamically update user references
+        const initials = user.name.split(" ").map(n=>n[0]).join("").toUpperCase();
+        document.getElementById("sidebar-avatar").innerHTML = `<span>${initials}</span>`;
+        document.getElementById("sidebar-user-name").textContent = user.name;
+        document.getElementById("sidebar-user-company").textContent = user.company;
+        document.getElementById("dashboard-welcome-heading").textContent = `Welcome Back, ${user.name.split(" ")[0]}`;
+
+        // View Toggles
+        authContainer.classList.add("hidden");
+        appContainer.classList.remove("hidden");
+        
+        // Trigger charts rendering
+        setTimeout(() => {
+            if (currentChart) {
+                currentChart.destroy();
+            }
+            renderCharts();
+            updateDashboardStats();
+        }, 100);
+    } else {
+        if (appContainer) appContainer.classList.add("hidden");
+        if (authContainer) authContainer.classList.remove("hidden");
+    }
+}
 
 // Initialize LocalStorage Database & Load data
 function initApp() {
